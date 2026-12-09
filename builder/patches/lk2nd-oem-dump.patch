@@ -1,0 +1,66 @@
+diff --git a/app/aboot/aboot.c b/app/aboot/aboot.c
+index 22d24a4f..ce76cd25 100644
+--- a/app/aboot/aboot.c
++++ b/app/aboot/aboot.c
+@@ -4979,6 +4979,53 @@ void cmd_preflash(const char *arg, void *data, unsigned sz)
+ }
+ #endif /* !ABOOT_STANDALONE */
+ 
++/* oem dump <partition> [offset]: stage up to 8MB of a partition for
++ * 'fastboot get_staged'. Lets host scripts back up NV partitions
++ * (fsc/fsg/modemst1/modemst2/...) over pure fastboot, no EDL needed. */
++void cmd_oem_dump(const char *arg, void *data, unsigned sz)
++{
++	char name[64];
++	unsigned long long offset = 0;
++	unsigned long long ptn_offset, ptn_size, remaining;
++	unsigned chunk;
++	int index;
++	const char *p = arg;
++	unsigned i = 0;
++
++	while (*p == ' ')
++		p++;
++	while (*p && *p != ' ' && i < sizeof(name) - 1)
++		name[i++] = *p++;
++	name[i] = '\0';
++	while (*p == ' ')
++		p++;
++	if (*p)
++		offset = strtoul(p, NULL, 10);
++
++	if (!name[0]) {
++		fastboot_fail("usage: oem dump <partition> [offset]");
++		return;
++	}
++	index = partition_get_index(name);
++	if (index < 0) {
++		fastboot_fail("partition not found");
++		return;
++	}
++	ptn_offset = partition_get_offset(index);
++	ptn_size = partition_get_size(index);
++	if (offset >= ptn_size) {
++		fastboot_fail("offset beyond partition");
++		return;
++	}
++	remaining = ptn_size - offset;
++	chunk = remaining > (8 * 1024 * 1024) ? (8 * 1024 * 1024) : (unsigned)remaining;
++	if (mmc_read(ptn_offset + offset, (uint32_t *)data, chunk)) {
++		fastboot_fail("mmc read failed");
++		return;
++	}
++	fastboot_stage(data, chunk);
++}
++
+ static uint8_t logo_header[LOGO_IMG_HEADER_SIZE];
+ 
+ int splash_screen_check_header(logo_img_header *header)
+@@ -5341,6 +5388,7 @@ void aboot_fastboot_register_commands(void)
+ 						{"continue", cmd_continue},
+ 						{"reboot", cmd_reboot},
+ 						{"reboot-bootloader", cmd_reboot_bootloader},
++						{"oem dump", cmd_oem_dump},
+ #if !ABOOT_STANDALONE
+ 						{"oem unlock", cmd_oem_unlock},
+ 						{"oem unlock-go", cmd_oem_unlock_go},
