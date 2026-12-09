@@ -1,0 +1,5 @@
+本固件的基带固件不在 rootfs 文件里，而在 modem 分区（NON-HLOS）内，开机时由 msm-firmware-loader 加载；WLAN 校准在 persist 分区。替换基带 = 替换 modem 分区镜像，不动 persist 的校准数据。
+
+用法：把 MSM8916 的 modem 分区镜像命名为 modem.bin 放到本文件夹，设备进入 lk1st fastboot 后双击“一键替换基带.bat”。脚本会先把当前 modem 分区备份到 work\modem-backup.bin，再刷入新镜像；出问题可用 fastboot flash modem work\modem-backup.bin 恢复。
+
+注意：只能刷 MSM8916 的 modem 镜像；刷错基带可能导致无信号，恢复靠备份或 EDL 全盘备份。

@@ -9,7 +9,7 @@
 set -u
 cd "$(dirname "$0")"
 ROOT=$(pwd)
-BACKUP="$ROOT/backup"
+BACKUP="$ROOT/work"
 CHUNK=8388608
 
 command -v adb >/dev/null || { echo "adb not found (install Android platform-tools)"; exit 1; }
@@ -29,7 +29,7 @@ waitfast() {
 }
 
 files() {
-    for f in aboot.mbn hyp.mbn rpm.mbn sbl1.mbn tz.mbn gpt_both0.bin boot.bin rootfs.bin; do
+    for f in bin/aboot.mbn bin/hyp.mbn bin/rpm.mbn bin/sbl1.mbn bin/tz.mbn bin/gpt_both0.bin boot.bin boot-alt.bin rootfs.bin; do
         [ -f "$ROOT/$f" ] || { echo "missing $f"; exit 1; }
     done
 }
@@ -52,13 +52,13 @@ choose_boot() {
 
 dump_one() {
     PN=$1
-    OUT="$BACKUP/$PN.bin"
+    OUT="$BACKUP/$PN-current.bin"
     rm -f "$OUT"
     OFF=0
     while :; do
         if ! fastboot -s "$SERIAL" oem dump "$PN" "$OFF" >/dev/null 2>&1; then
             [ "$OFF" -gt 0 ] && break
-            echo "oem dump $PN failed (aboot may lack oem dump; use EDL backup.sh)"
+            echo "oem dump $PN failed (aboot may lack oem dump; use EDL救砖 scripts)"
             exit 1
         fi
         fastboot -s "$SERIAL" get_staged "$BACKUP/_chunk.bin" >/dev/null 2>&1 || { echo "get_staged $PN failed"; exit 1; }
@@ -70,14 +70,14 @@ dump_one() {
     done
     rm -f "$BACKUP/_chunk.bin"
     [ -s "$OUT" ] || { echo "$PN backup empty"; exit 1; }
-    echo "  $PN.bin backed up ($(stat -c%s "$OUT" 2>/dev/null || stat -f%z "$OUT") bytes)"
+    echo "  $PN-current.bin backed up ($(stat -c%s "$OUT" 2>/dev/null || stat -f%z "$OUT") bytes)"
 }
 
 dumpnv() {
     mkdir -p "$BACKUP"
-    echo "Backing up NV partitions via oem dump into backup/ ..."
+    echo "Backing up NV partitions via oem dump into work/ ..."
     for p in fsc fsg modem modemst1 modemst2 persist sec; do dump_one "$p"; done
-    echo "NV backup done. Keep a copy of backup/ somewhere safe."
+    echo "NV backup done. Keep a copy of work/ somewhere safe."
 }
 
 finish() {
@@ -105,18 +105,18 @@ case "$OPT" in
     adb -s "$ADBID" reboot bootloader || exit 1
     waitfast
     echo "Flashing lk1st aboot (if stock fastboot refuses, script stops; device untouched)..."
-    fastboot -s "$SERIAL" flash aboot "$ROOT/aboot.mbn" || { echo "stock fastboot refused aboot; use EDL backup.sh + flash.sh"; exit 1; }
+    fastboot -s "$SERIAL" flash aboot "$ROOT/bin/aboot.mbn" || { echo "stock fastboot refused aboot; use EDL救砖 scripts + flash.sh"; exit 1; }
     fb erase boot
     fb reboot
     waitfast
     dumpnv
-    fb flash partition "$ROOT/gpt_both0.bin"
-    fb flash aboot "$ROOT/aboot.mbn"
-    fb flash hyp "$ROOT/hyp.mbn"
-    fb flash rpm "$ROOT/rpm.mbn"
-    fb flash sbl1 "$ROOT/sbl1.mbn"
-    fb flash tz "$ROOT/tz.mbn"
-    for p in fsc fsg modem modemst1 modemst2 persist sec; do fb flash "$p" "$BACKUP/$p.bin"; done
+    fb flash partition "$ROOT/bin/gpt_both0.bin"
+    fb flash aboot "$ROOT/bin/aboot.mbn"
+    fb flash hyp "$ROOT/bin/hyp.mbn"
+    fb flash rpm "$ROOT/bin/rpm.mbn"
+    fb flash sbl1 "$ROOT/bin/sbl1.mbn"
+    fb flash tz "$ROOT/bin/tz.mbn"
+    for p in fsc fsg modem modemst1 modemst2 persist sec; do fb flash "$p" "$BACKUP/$p-current.bin"; done
     fb erase boot
     fb erase rootfs
     fb flash boot "$BOOT"

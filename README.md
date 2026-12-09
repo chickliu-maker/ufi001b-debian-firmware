@@ -31,8 +31,8 @@
 
 两种刷法：
 
-1. **纯 adb/fastboot 菜单脚本（推荐先试）**：原厂系统开 USB 调试，运行包内 `flash-menu.bat`（Windows）或 `flash-menu.sh`（Linux/macOS）选「1. 首次安装」：adb 进 fastboot → 刷 lk1st → 自动用 `oem dump` 备份 NV 分区 → 刷 GPT/引导链 → 回刷 NV → 刷 boot/rootfs。原厂 fastboot 若拒绝刷 aboot，脚本会在擦除任何分区之前停止，改走第 2 种。
-2. **EDL 脚本**：进 9008 后先跑 `backup.bat`/`backup.sh` 全盘备份，再跑 `flash.bat`/`flash.sh`（需 bkerler/edl 与 fastboot）。
+1. **纯 adb/fastboot 菜单脚本（推荐先试）**：原厂系统开 USB 调试，双击包内 `一键刷入工具.bat`（Windows，platform-tools 已内置；Linux/macOS 用 `flash-menu.sh`）选「1. 首次安装」：adb 进 fastboot → 刷 lk1st → 自动用 `oem dump` 备份 NV 分区到 `work/` → 刷 GPT/引导链 → 回刷 NV → 刷 boot/rootfs。原厂 fastboot 若拒绝刷 aboot，脚本会在擦除任何分区之前停止，改走第 2 种。
+2. **EDL 脚本**：进 9008 后用包内 `EDL救砖/EDL备份.bat` 全盘备份，再 `EDL救砖/EDL刷入.bat`（需 bkerler/edl 与 9008 驱动）。
 
 完整步骤与救砖方法见 [刷机指南.md](刷机指南.md)。两种刷法都会备份射频分区（modemst1/modemst2/fsg/persist 等，含 IMEI 与射频校准），备份文件请另行保存。
 
