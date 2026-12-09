@@ -9,7 +9,7 @@
 - `ufi001b-debian-20261209.zip` — 主固件包（276MB，含全部刷机文件与一键刷机脚本）
 - `ufi001b-sim-alt.zip` — 备选 boot 分区：主固件刷完后若物理 SIM 不识别，只刷这个 boot 分区即可（SIM 选择脚 gpio2 极性相反，其余完全一致）
 
-校验：zip 的 SHA256 为 `01ee3fc5a3b4a5b4d65852c86c0d1c5d5efae9da4508acc21f06c0e47bb2a0b2`，包内另有 SHA256SUMS。
+校验：主固件 zip 的 SHA256 为 `01ee3fc5a3b4a5b4d65852c86c0d1c5d5efae9da4508acc21f06c0e47bb2a0b2`（288,587,707 字节），包内另有 SHA256SUMS；备选包 `ufi001b-sim-alt.zip` 的 SHA256 为 `9304e95d002a82ebbb919cd5f6e460abd2b4ce393d5870dcc0f8d0633a51bb7c`（9,029,448 字节）。下载后先核对 SHA256 再刷机。
 
 ## 固件内容
 
