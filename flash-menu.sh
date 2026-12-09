@@ -81,7 +81,7 @@ dumpnv() {
 }
 
 finish() {
-    echo "Done. Rebooting; first boot takes 1-2 min, then: ssh debian@192.168.42.1"
+    echo "Done. Rebooting; first boot takes 1-2 min, then: ssh root@192.168.68.1"
     fb reboot
 }
 

@@ -12,16 +12,11 @@ locale-gen
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 echo "Asia/Shanghai" > /etc/timezone
 
-# --- users: debian/ufi001b, forced password change on first login ---
-passwd -l root
-echo 'debian:ufi001b::::/home/debian:/bin/bash' | newusers
-usermod -aG sudo,dialout,netdev debian
-chage -d 0 debian
-echo 'debian ALL=(ALL:ALL) ALL' > /etc/sudoers.d/debian
-chmod 0440 /etc/sudoers.d/debian
+# --- users: root login (password set by user) ---
+echo 'root:1313144' | chpasswd
 
-# --- SSH: key-friendly, no root login ---
-sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+# --- SSH: root password login enabled ---
+sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
 sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
 systemctl enable ssh
 
@@ -109,10 +104,10 @@ chmod +x /usr/local/bin/install-docker.sh
 # --- MOTD ---
 cat > /etc/motd << 'EOF'
 UFI001B Debian server (MSM8916, 512MB RAM)
-- USB net: 192.168.42.1   Wi-Fi AP: UFI001B / ufi001b123 (192.168.4.1)
+- USB net: 192.168.68.1   Wi-Fi AP: UFI001B / ufi001b123 (192.168.69.1)
 - LTE: set APN with: nmcli c modify lte gsm.apn <your-apn> && nmcli c up lte
 - Check modem: mmcli -L ; mmcli -m 0
-- Optional Docker: sudo install-docker.sh
+- Optional Docker: install-docker.sh
 EOF
 
 # --- machine-id: regenerate per device on first boot ---

@@ -217,7 +217,7 @@ goto finish
 
 :finish
 echo.
-echo 写入完成并通过 fastboot 返回；现在重启设备。首次开机约 1-2 分钟，之后 ssh debian@192.168.42.1
+echo 写入完成并通过 fastboot 返回；现在重启设备。首次开机约 1-2 分钟，之后 ssh root@192.168.68.1
 call :fb reboot || goto fail
 pause
 goto menu

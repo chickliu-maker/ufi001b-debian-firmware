@@ -16,15 +16,15 @@
 - Debian 13 (trixie) arm64 + 主线内核 6.12.1-msm8916（DTB 为 `msm8916-thwc-ufi001c`，覆盖 UFI001B/001C）+ lk1st 引导
 - 预装：SSH、ModemManager（4G）、NetworkManager、WireGuard、nftables、ZRAM 512MB、USB RNDIS 网口、Wi-Fi 热点
 - 首次开机自动把 rootfs 扩满整张 eMMC
-- 可选 Docker：系统内运行 `sudo install-docker.sh`（512MB 内存只适合小容器）
+- 可选 Docker：系统内运行 `install-docker.sh`（512MB 内存只适合小容器）
 
 默认信息：
 
 | 项目 | 值 |
 |---|---|
-| 登录 | `debian` / `ufi001b`（首次登录强制改密码） |
-| USB 网口 | `192.168.42.1`（插电脑自动分配） |
-| Wi-Fi 热点 | SSID `UFI001B` / 密码 `ufi001b123`（`192.168.4.1`） |
+| 登录 | `root` / `1313144`（密码公开，登录后建议改掉） |
+| USB 网口（RNDIS） | `192.168.68.1`（插电脑自动分配） |
+| Wi-Fi 热点 | SSID `UFI001B` / 密码 `ufi001b123`（`192.168.69.1`） |
 | 串口 | ttyMSM0, 115200 |
 
 ## 刷机

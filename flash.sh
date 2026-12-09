@@ -48,4 +48,4 @@ fastboot flash sec sec.bin
 
 echo "== reboot =="
 fastboot reboot
-echo "Done. First boot takes 1-2 min. Then: ssh debian@192.168.42.1 (password ufi001b)"
+echo "Done. First boot takes 1-2 min. Then: ssh root@192.168.68.1 (password 1313144)"
