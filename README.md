@@ -1,0 +1,45 @@
+# UFI001B Debian 小服务器固件
+
+为 UFI001B（Qualcomm MSM8916 / Snapdragon 410，512MB RAM，4GB eMMC，WCN3620 Wi-Fi/BT，LTE Cat 4）制作的 Debian 13 (trixie) arm64 小服务器固件。
+
+## 下载
+
+在 [Releases](../../releases) 里下载：
+
+- `ufi001b-debian-20261209.zip` — 主固件包（276MB，含全部刷机文件与一键刷机脚本）
+- `ufi001b-sim-alt.zip` — 备选 boot 分区：主固件刷完后若物理 SIM 不识别，只刷这个 boot 分区即可（SIM 选择脚 gpio2 极性相反，其余完全一致）
+
+校验：zip 的 SHA256 为 `01ee3fc5a3b4a5b4d65852c86c0d1c5d5efae9da4508acc21f06c0e47bb2a0b2`，包内另有 SHA256SUMS。
+
+## 固件内容
+
+- Debian 13 (trixie) arm64 + 主线内核 6.12.1-msm8916（DTB 为 `msm8916-thwc-ufi001c`，覆盖 UFI001B/001C）+ lk1st 引导
+- 预装：SSH、ModemManager（4G）、NetworkManager、WireGuard、nftables、ZRAM 512MB、USB RNDIS 网口、Wi-Fi 热点
+- 首次开机自动把 rootfs 扩满整张 eMMC
+- 可选 Docker：系统内运行 `sudo install-docker.sh`（512MB 内存只适合小容器）
+
+默认信息：
+
+| 项目 | 值 |
+|---|---|
+| 登录 | `debian` / `ufi001b`（首次登录强制改密码） |
+| USB 网口 | `192.168.42.1`（插电脑自动分配） |
+| Wi-Fi 热点 | SSID `UFI001B` / 密码 `ufi001b123`（`192.168.4.1`） |
+| 串口 | ttyMSM0, 115200 |
+
+## 刷机
+
+**刷机前必须先用 EDL 全盘备份原厂固件**，尤其 `modemst1/modemst2/fsg/persist` 等射频校准与 IMEI 分区。完整步骤见 [刷机指南.md](刷机指南.md)，或直接运行包内 `flash.sh`（Linux/macOS，需 bkerler/edl 与 fastboot）。
+
+注意：仅适用于 eMMC 版 MSM8916 板子（丝印 `UFI001B_MB_V01/V02` 或 `UFI001C`）；NAND 版或 ASR1802 等山寨芯片不能刷。SIM 不识别时先试备选 boot 分区（见上）。
+
+## 构建
+
+`builder/` 目录是构建脚本（基于 [kinsamanka/OpenStick-Builder](https://github.com/kinsamanka/OpenStick-Builder)，含 UFI001B 适配：lk1st 的 `LK2ND_COMPATIBLE=thwc,ufi001c`、4GB eMMC 的 GPT、Debian 13 + postmarketOS 6.12.1 内核、服务器向 rootfs 配置）。构建流程：`build_hyp_aboot.sh` → `extract_fw.sh` → mmdebstrap 建 rootfs（见 `scripts/setup.sh` 与 `scripts/configure_rootfs.sh`）→ `build_gt.sh` → `build_images.sh`。
+
+## 来源与致谢
+
+- 内核：[msm8916-mainline](https://github.com/msm8916-mainline) / postmarketOS `linux-postmarketos-qcom-msm8916`
+- 引导：msm8916-mainline lk2nd（lk1st）+ qhypstub，DragonBoard 410c 引导固件（rpm/sbl1/tz）
+- 构建框架：kinsamanka/OpenStick-Builder；板级参考：akbar-npj/msm8916-openwrt 的 generic-ufi001b
+- 本固件尚未在实物上刷机验证，刷机风险自负；EDL 9008 可救砖，前提是已备份原厂固件
