@@ -1,0 +1,10 @@
+UFI001B Debian 13 / Linux 7.0 纯 fastboot 刷机包
+
+1. 双击“一键刷入工具.bat”。首次原 Android 选择 1；已有 Debian 选择 2；只刷 boot/rootfs 选择 3/4；只备份 NV 选择 6。
+2. 刷写直接调用 platform-tools\adb.exe 和 fastboot.exe，依次写入 GPT、SBL1、RPM、TZ、HYP、aboot、NV 分区（fsc/fsg/modem/modemst1/modemst2/persist/sec）、boot、rootfs。
+3. 首次安装会清除整盘数据。原厂 aboot 不提供 oem dump，脚本先刷支持 oem dump 的 lk1st（bin\aboot.mbn），擦除 boot 后重启进入 lk1st fastboot，再用 oem dump 读取当前设备的 7 个 NV 分区存到 work 目录，并将本机文件写回新 GPT；不会使用包内同名副本。原厂 fastboot 若拒绝刷 aboot，脚本会在擦除任何分区之前停止，此时改用“EDL救砖”文件夹里的脚本。请先确认已有原机备份。
+4. rootfs.bin 是 sparse 镜像，可由 fastboot 直接刷入，不要手动展开。原机备份不在包内，使用你自己的恢复备份（EDL 全盘备份见“EDL救砖”）。
+5. boot 主版为默认（物理 SIM）；刷完 SIM 不识别时，用菜单 3 刷 boot-alt.bin（SIM 选择脚极性相反）。fastboot 命令失败时脚本停止，不要拔电或重复刷写。
+6. 默认信息：RNDIS 网口 192.168.68.1；Wi-Fi 热点 UFI001B / ufi001b123（192.168.69.1）；登录 root / 1313144（密码公开在仓库中，登录后建议改掉）。
+7. 基带固件在 modem 分区内、开机时由 msm-firmware-loader 加载；需要换基带时用“一键替换基带文件”文件夹的脚本（会先备份当前 modem 分区）。
+8. 仅适用于 eMMC 版 MSM8916（丝印 UFI001B_MB_V01/V02 或 UFI001C）；NAND 版或 ASR1802 等山寨芯片不能刷。本固件尚未在实物上刷机验证，刷机风险自负；EDL 9008 可救砖。

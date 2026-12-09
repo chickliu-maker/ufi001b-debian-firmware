@@ -13,7 +13,7 @@
 
 ## 固件内容
 
-- Debian 13 (trixie) arm64 + 主线内核 6.12.1-msm8916（DTB 为 `msm8916-thwc-ufi001c`，覆盖 UFI001B/001C）+ lk1st 引导
+- Debian 13 (trixie) arm64 + 主线内核 7.0.0-msm8916（DTB 为 `msm8916-thwc-ufi001c`，覆盖 UFI001B/001C）+ lk1st 引导
 - 预装：SSH、ModemManager（4G）、NetworkManager、WireGuard、nftables、ZRAM 512MB、USB RNDIS 网口、Wi-Fi 热点
 - 首次开机自动把 rootfs 扩满整张 eMMC
 - 可选 Docker：系统内运行 `install-docker.sh`（512MB 内存只适合小容器）

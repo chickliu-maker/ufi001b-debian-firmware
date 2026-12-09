@@ -1,0 +1,1 @@
+此脚本只擦除并刷入 rootfs.bin，保留 boot、aboot、NV；设备必须已经安装本包匹配的 Debian boot。升级新版固件的网络/登录默认时用这个即可。
