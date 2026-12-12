@@ -1,6 +1,0 @@
-EDL 路径在两种情况用：原厂 fastboot 拒绝刷 aboot 时，或设备已变砖需要救砖时。
-
-1. 进 EDL 9008：原厂系统 adb reboot edl，或短接板上 EDL 测试点后插 USB（设备管理器出现 Qualcomm 9008）。电脑需装 9008 驱动（Zadig WinUSB）并 pip install edl。
-2. 先双击 EDL备份.bat：全盘备份到 work\orig_fw.bin，并单独备份 7 个 NV 分区。
-3. 再双击 EDL刷入.bat：EDL 刷 lk1st 后自动切 fastboot 完成其余刷写。
-4. 全盘恢复原厂：edl wf work\orig_fw.bin。EDL 是芯片级通道，硬件没坏就能救。

@@ -120,14 +120,14 @@ case "$OPT" in
     fb erase boot
     fb erase rootfs
     fb flash boot "$BOOT"
-    fb -S 64M flash rootfs "$ROOT/rootfs.bin"
+    fb -S 32M flash rootfs "$ROOT/rootfs.bin"
     finish
     ;;
 2)
     MODE=upgrade; files; choose_boot; confirm; waitfast
     fb erase boot; fb erase rootfs
     fb flash boot "$BOOT"
-    fb -S 64M flash rootfs "$ROOT/rootfs.bin"
+    fb -S 32M flash rootfs "$ROOT/rootfs.bin"
     finish
     ;;
 3)
@@ -139,7 +139,7 @@ case "$OPT" in
 4)
     MODE=rootfs; files; confirm; waitfast
     fb erase rootfs
-    fb -S 64M flash rootfs "$ROOT/rootfs.bin"
+    fb -S 32M flash rootfs "$ROOT/rootfs.bin"
     finish
     ;;
 5)

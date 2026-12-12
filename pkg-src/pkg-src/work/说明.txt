@@ -1,1 +1,0 @@
-刷机工具的 NV 备份输出目录：首次安装时脚本会把本机 fsc、fsg、modem、modemst1、modemst2、persist、sec 备份为 <分区>-current.bin 存到这里，再写回新 GPT。EDL 全盘备份 orig_fw.bin 也存这里。这些文件含本机 IMEI 与射频校准，请另行保存一份，不要删。
