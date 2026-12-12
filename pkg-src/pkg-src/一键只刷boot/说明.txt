@@ -1,0 +1,1 @@
+双击上一层的一键刷入工具.bat 可选择主版 boot.bin 或 SIM 备选版 boot-alt.bin；此快捷脚本直接进入只刷 boot 流程（仍可二选一）。SIM 不识别时选备选版，只刷 boot 分区，不动 rootfs 与 NV。
